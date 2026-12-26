@@ -40,6 +40,7 @@ offset_bottom = 36.0
 theme = SubResource("Theme_sy11y")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 label_settings = ExtResource("4_kg30u")
+autowrap_mode = 3
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://wr6hrprtools"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_47v35"]
-load_path = "res://.godot/imported/roundcomplete.png-092a703f91a5bbd4e7041359922cdeb6.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f8wlo"]
-load_path = "res://.godot/imported/roundcomplete2.png-80bbd41e1e4f85589ed5a035f7d7ce40.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jlbrd"]
-load_path = "res://.godot/imported/roundcomplete3.png-a95050b8af89b84e7864065d386edb32.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7j0sj"]
-load_path = "res://.godot/imported/roundcomplete4.png-55b604ce1ab03a45fc4123f5391ae9ac.ctex"
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_x2s0e"]
 frames = 4
@@ -24,8 +20,7 @@ frame_3/texture = SubResource("CompressedTexture2D_7j0sj")
 frame_3/duration = 0.1
 
 [sub_resource type="GDScript" id="GDScript_fl751"]
-script/source = "class_name PopupScreen
-extends TextureRect
+script/source = "extends TextureRect
 
 var events: Events
 

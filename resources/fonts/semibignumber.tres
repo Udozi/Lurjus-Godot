@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cd76xh83ivu87"]
+
+[sub_resource type="SystemFont" id="SystemFont_enhib"]
+font_names = PackedStringArray("Algerian")
+
+[resource]
+font = SubResource("SystemFont_enhib")
+font_size = 60

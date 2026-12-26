@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c4xfvlokv8rvy" path="res://scripts/gui components/settings menu/settings_menu.gd" id="1_nmvij"]
 [ext_resource type="Resource" uid="uid://70ms57quwy61" path="res://resources/events.tres" id="2_tubwm"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_nmvij"]
-font_size = 48
+[ext_resource type="Theme" uid="uid://ffdbbie4dkpb" path="res://resources/themes/menu_button_theme.tres" id="3_hqkn8"]
+[ext_resource type="LabelSettings" uid="uid://r5ppwrdxhgtl" path="res://resources/fonts/levelclearscreen-desc.tres" id="4_0idvk"]
 
 [node name="Settings Menu" type="Control" unique_id=22959632]
+z_index = 500
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,70 +16,78 @@ grow_vertical = 2
 script = ExtResource("1_nmvij")
 events = ExtResource("2_tubwm")
 
-[node name="Panel" type="Panel" parent="." unique_id=537990857]
+[node name="Panel" type="PanelContainer" parent="." unique_id=1922004883]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -116.5
-offset_right = 150.0
-offset_bottom = 183.5
+offset_left = -102.0
+offset_top = -142.0
+offset_right = 102.0
+offset_bottom = 142.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_hqkn8")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=2037723880]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/HBoxContainer" unique_id=462225163]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=462225163]
 z_index = 999
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer" unique_id=2134624075]
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=2134624075]
 z_index = 999
 layout_mode = 2
 text = "Settings"
-label_settings = SubResource("LabelSettings_nmvij")
+label_settings = ExtResource("4_0idvk")
 horizontal_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="Panel/HBoxContainer/VBoxContainer" unique_id=679203135]
+[node name="OptionButton" type="OptionButton" parent="Panel/VBoxContainer" unique_id=679203135]
 z_index = 999
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+focus_neighbor_bottom = NodePath("../FullScreen")
 alignment = 1
 
-[node name="FullScreen" type="CheckBox" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1022951973]
+[node name="FullScreen" type="CheckBox" parent="Panel/VBoxContainer" unique_id=1022951973]
 layout_mode = 2
-size_flags_horizontal = 4
 focus_neighbor_top = NodePath("../OptionButton")
-text = "Fullscreen"
+focus_neighbor_bottom = NodePath("../ResumeButton")
+text = "Fullscreen (F11)"
 
-[node name="ResumeButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1630156865]
+[node name="Sound" type="CheckBox" parent="Panel/VBoxContainer" unique_id=1437670828]
 layout_mode = 2
+focus_neighbor_top = NodePath("../OptionButton")
+focus_neighbor_bottom = NodePath("../ResumeButton")
+button_pressed = true
+text = "Sound ON"
+
+[node name="ResumeButton" type="Button" parent="Panel/VBoxContainer" unique_id=1630156865]
+layout_mode = 2
+focus_neighbor_top = NodePath("../FullScreen")
+focus_neighbor_bottom = NodePath("../MenuButton")
 text = "Resume game"
 
-[node name="MenuButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer" unique_id=246082276]
+[node name="MenuButton" type="Button" parent="Panel/VBoxContainer" unique_id=246082276]
 layout_mode = 2
+focus_neighbor_top = NodePath("../ResumeButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
 text = "Return to menu"
 
-[node name="QuitButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer" unique_id=532979392]
+[node name="QuitButton" type="Button" parent="Panel/VBoxContainer" unique_id=532979392]
 z_index = 999
 layout_mode = 2
-focus_neighbor_top = NodePath("../OptionButton")
+focus_neighbor_top = NodePath("../MenuButton")
 text = "Exit game"
 
-[connection signal="item_selected" from="Panel/HBoxContainer/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
-[connection signal="toggled" from="Panel/HBoxContainer/VBoxContainer/FullScreen" to="." method="_on_full_screen_toggled"]
-[connection signal="pressed" from="Panel/HBoxContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="Panel/HBoxContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
-[connection signal="pressed" from="Panel/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="item_selected" from="Panel/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="toggled" from="Panel/VBoxContainer/FullScreen" to="." method="_on_full_screen_toggled"]
+[connection signal="toggled" from="Panel/VBoxContainer/Sound" to="." method="_on_sound_toggled"]
+[connection signal="pressed" from="Panel/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

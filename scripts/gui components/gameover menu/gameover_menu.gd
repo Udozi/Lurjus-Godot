@@ -2,8 +2,10 @@ class_name GameoverMenu
 extends Control
 
 @export var label: Label
+@export var sip_counter: Label
 @export var events: Events
-	
+
+var sips_taken_base: String = "Hörps taken: %s"
 
 func _ready() -> void:
 	events.connect("hide_menus",hide_menu)
@@ -11,6 +13,8 @@ func _ready() -> void:
 
 func update_text(string: String):
 	label.text = string
+	if GameState.drinking_rules:
+		sip_counter.text = sips_taken_base % GameState.total_drink_count
 
 
 func hide_menu() -> void:

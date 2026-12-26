@@ -1,0 +1,15 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://dhbj7q1oie8ng"]
+
+[resource]
+bg_color = Color(0.19518915, 0.15861478, 0.11950707, 1)
+skew = Vector2(0.25, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+shadow_size = 1
+shadow_offset = Vector2(1, 1)

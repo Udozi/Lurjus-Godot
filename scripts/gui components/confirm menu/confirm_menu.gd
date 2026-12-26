@@ -17,6 +17,7 @@ func show_menu(confirm_text: String):
 	visible = true
 
 
+
 func hide_menu() -> void:
 	visible = false
 
@@ -29,3 +30,12 @@ func _on_cancel_button_pressed() -> void:
 func _on_confirm_button_pressed() -> void:
 	confirm.emit()
 	hide_menu()
+
+
+func _input(_event: InputEvent) -> void:
+	if visible:
+		if Input.is_action_just_pressed("toggle_settings") or Input.is_action_just_pressed("flee"):
+			_on_cancel_button_pressed()
+		elif Input.is_action_just_pressed("play_slot_w") or Input.is_action_just_pressed("play_slot_a") or Input.is_action_just_pressed("play_slot_s") or Input.is_action_just_pressed("play_slot_d"):
+			_on_confirm_button_pressed()
+			

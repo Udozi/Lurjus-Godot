@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cdofgrc4p2p1h"]
+
+[ext_resource type="StyleBox" uid="uid://cs5cpkbidemtd" path="res://resources/themes/popup-screen.tres" id="1_5265o"]
+[ext_resource type="Script" uid="uid://b0x8wmfgesrvv" path="res://scripts/gui components/level_clear_popup.gd" id="1_w77c0"]
+[ext_resource type="Texture2D" uid="uid://kssvjbrfsfe" path="res://resources/art/char/inter_max.png" id="2_nk2np"]
+[ext_resource type="LabelSettings" uid="uid://den2o1y6nvj4f" path="res://resources/fonts/levelclearscreen-title.tres" id="3_bf1uc"]
+[ext_resource type="LabelSettings" uid="uid://r5ppwrdxhgtl" path="res://resources/fonts/levelclearscreen-desc.tres" id="4_5265o"]
+
+[sub_resource type="Theme" id="Theme_122nl"]
+
+[sub_resource type="Theme" id="Theme_arp2o"]
+
+[sub_resource type="SystemFont" id="SystemFont_ux5qa"]
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_82cfe"]
+
+[node name="LevelClearPopup" type="PanelContainer" unique_id=484397918]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.5
+offset_top = -313.5
+offset_right = 559.5
+offset_bottom = 313.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_122nl")
+theme_override_styles/panel = ExtResource("1_5265o")
+script = ExtResource("1_w77c0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=158867470]
+propagate_maximum_size = false
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=239902868]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Vboxleft" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=38582888]
+custom_maximum_size = Vector2(600, -1)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_left = NodePath("../Vboxright")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/Vboxleft" unique_id=1165317134]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("2_nk2np")
+stretch_mode = 2
+
+[node name="Vboxright" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=193188368]
+custom_maximum_size = Vector2(477, 620)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+size_flags_stretch_ratio = 3.0
+focus_neighbor_left = NodePath("../Vboxleft")
+
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer/Vboxright" unique_id=359945056]
+layout_mode = 2
+theme = SubResource("Theme_arp2o")
+theme_override_fonts/font = SubResource("SystemFont_ux5qa")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxEmpty_82cfe")
+text = "Dominant"
+label_settings = ExtResource("3_bf1uc")
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="VBoxContainer/HBoxContainer/Vboxright" unique_id=245969699]
+layout_mode = 2
+text = "As you march confident, your sparkling determination guides you, helping you see every detail of the upcoming path choice."
+label_settings = ExtResource("4_5265o")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1145611289]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/CenterContainer" unique_id=534953693]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../HBoxContainer")
+text = "Click anywhere or press Space bar to continue"

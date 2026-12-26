@@ -6,13 +6,12 @@ var settings_menu: SettingsMenu
 var gameover_menu: GameoverMenu
 var confirm_menu: ConfirmMenu
 
-var round_completed_screen: PopupScreen
+var intermission_screen: Node2D
 
 var gui_components = [
 	"uid://dhq3fs4a317y3", # settings menu
 	"uid://btwemupq6qsip", # gameover menu
 	"uid://cscw3q55sqv7v", # confirm menu
-	"uid://072kjo6gnlba" # round completed screen
 ]
 
 var resolutions = {
@@ -36,9 +35,7 @@ func _ready() -> void:
 		new_scene.hide()
 		
 	GameState.game_over.connect(_on_gameover)
-	GameState.level_clear.connect(_on_level_clear)
 	
-	round_completed_screen = get_node("RoundCompleteScreen")
 	settings_menu = get_node("Settings Menu")
 	gameover_menu = get_node("Gameover Menu")
 	confirm_menu = get_node("Confirm Menu")
@@ -46,13 +43,15 @@ func _ready() -> void:
 		
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("toggle_settings"):
-		
 		toggle_settings_menu()
-
-
-func _on_level_clear():
-	round_completed_screen.visible = true
-
+		
+	elif Input.is_action_just_pressed("toggle_fullscreen"):
+		# If in fullscreen already
+		if DisplayServer.window_get_mode() == 3:
+			settings_menu._on_full_screen_toggled(false)
+		# If windowed
+		else:
+			settings_menu._on_full_screen_toggled(true)
 
 func _on_gameover(result):
 	
@@ -77,7 +76,7 @@ func toggle_settings_menu():
 		gameover_menu.hide_menu()
 		confirm_menu.hide_menu()
 	else:
-		if GameState.game_is_over:
+		if GameState.game_is_over and (GameState.game_mode != GameState.game_modes.ADVENTURE or AdventureState.current_scene_name != AdventureState.scene_names.INTERMISSION):
 			gameover_menu.visible = true
 
 		settings_menu.hide_menu()

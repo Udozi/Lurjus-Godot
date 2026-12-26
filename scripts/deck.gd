@@ -50,7 +50,7 @@ func create_deck(suits, menu_content = null, custom_content: Array = [[]], templ
 		for i in range(len(custom_content)):
 			var new_card: Card = card_tscn.instantiate()
 			
-			var suit: String = custom_content[i][0]
+			var _suit: String = custom_content[i][0]
 			new_card.card_data.suit = custom_content[i][0]
 			
 			var index: int = int(custom_content[i][1]) - 2

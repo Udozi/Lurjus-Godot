@@ -1,0 +1,63 @@
+[gd_resource type="Theme" format=3 uid="uid://ffdbbie4dkpb"]
+
+[ext_resource type="StyleBox" uid="uid://dhbj7q1oie8ng" path="res://resources/themes/menu_button_disabled.tres" id="1_tcrv3"]
+[ext_resource type="StyleBox" uid="uid://djti0mt664f3m" path="res://resources/themes/menu_button_focus.tres" id="2_5f1n1"]
+[ext_resource type="StyleBox" uid="uid://cug7j4tbb10yc" path="res://resources/themes/menu_button_normal.tres" id="3_ix8lh"]
+[ext_resource type="StyleBox" uid="uid://ln6t6yh8th72" path="res://resources/themes/popup-screen-lite.tres" id="4_5f1n1"]
+
+[sub_resource type="SystemFont" id="SystemFont_g0myu"]
+font_names = PackedStringArray("Rockwell")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5f1n1"]
+bg_color = Color(0.60049963, 0.43724284, 0.2615185, 1)
+skew = Vector2(0.25, 0)
+border_color = Color(0.9327877, 0.56183267, 0.29262146, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ix8lh"]
+bg_color = Color(0.60049963, 0.43724284, 0.2615185, 1)
+skew = Vector2(0.25, 0)
+border_color = Color(0.9327877, 0.56183267, 0.29262146, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
+[resource]
+Button/font_sizes/font_size = 24
+Button/fonts/font = SubResource("SystemFont_g0myu")
+Button/styles/disabled = ExtResource("1_tcrv3")
+Button/styles/focus = ExtResource("2_5f1n1")
+Button/styles/hover = ExtResource("2_5f1n1")
+Button/styles/hover_pressed = ExtResource("2_5f1n1")
+Button/styles/normal = ExtResource("3_ix8lh")
+Button/styles/pressed = ExtResource("1_tcrv3")
+CheckBox/styles/disabled = ExtResource("1_tcrv3")
+CheckBox/styles/focus = ExtResource("2_5f1n1")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_5f1n1")
+CheckBox/styles/normal = ExtResource("3_ix8lh")
+CheckBox/styles/pressed = SubResource("StyleBoxFlat_ix8lh")
+OptionButton/styles/disabled = ExtResource("1_tcrv3")
+OptionButton/styles/focus = ExtResource("2_5f1n1")
+OptionButton/styles/hover = ExtResource("2_5f1n1")
+OptionButton/styles/normal = ExtResource("3_ix8lh")
+OptionButton/styles/pressed = ExtResource("2_5f1n1")
+Panel/styles/panel = ExtResource("4_5f1n1")
+PanelContainer/styles/panel = ExtResource("4_5f1n1")

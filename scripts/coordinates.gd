@@ -9,10 +9,11 @@ extends Node
 @export var ROOM_SLOTD_POS = Vector2(1400, 480)
 
 @export var DISCARD_PILE_POS = Vector2(200, 950)
+@export var DISCARD_PILE_TUTORIAL_POS = Vector2(200, 850)
 
 @export_group("Labels")
-@export var HP_LABEL_POS = Vector2(200, 100)
-@export var DRAW_PILE_SIZE_LABEL_POS = Vector2(1600, 150)
+@export var HP_LABEL_POS = Vector2(200, 110)
+@export var DRAW_PILE_SIZE_LABEL_POS = Vector2(1600, 180)
 
 @export_group("Weapon")
 @export var WEAPON_BASE_POS = Vector2(475, 450)

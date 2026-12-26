@@ -1,6 +1,9 @@
 class_name CardData
 extends Resource
 
+signal value_changed
+signal powerup_gained
+
 const SUITS = ["clubs","spades","hearts","diamonds"]
 
 @export_group("Card Attributes")
@@ -14,7 +17,12 @@ const SUITS = ["clubs","spades","hearts","diamonds"]
 var powerups: Array[Array] = []
 
 var location = GameState.Location.DRAW_PILE
-var value: int = index + 2
+var value: int = index + 2: 
+	set(new_value):
+		value = new_value
+		value_changed.emit()
+	
+var temporary_value: int = value
 var playable: bool = true
 var original_suit = suit
 var menu_order = 1
@@ -40,16 +48,38 @@ func check_new_coordinates() -> Vector2:
 			else:
 				return CoordinatesList.WEAPON_BASE_POS
 		
-		_: return CoordinatesList.DISCARD_PILE_POS
+		GameState.Location.DISCARD_PILE:
+			return CoordinatesList.DISCARD_PILE_POS
+			
+		_:
+			return CoordinatesList.DRAW_PILE_POS
 
 
 func add_random_powerup():
+
 	var new_powerup: Array
-	match suit:
-		"spades","clubs":
-			new_powerup = powerup_handler.randomize_powerup(powerup_handler.types.CURSE)
-		"hearts":
-			new_powerup = powerup_handler.randomize_powerup(powerup_handler.types.BOON_POTION)
-		"diamonds":
-			new_powerup = powerup_handler.randomize_powerup(powerup_handler.types.BOON_WEAPON)
+	var done: bool = false
+	
+	while !done:
+		match suit:
+			"spades","clubs":
+				new_powerup = powerup_handler.randomize_powerup(powerup_handler.types.MUTATION)
+			"hearts":
+				new_powerup = powerup_handler.randomize_powerup(powerup_handler.types.BOON_POTION)
+			"diamonds":
+				new_powerup = powerup_handler.randomize_powerup(powerup_handler.types.BOON_WEAPON)
+		if !has_powerup(new_powerup[0]):
+			done = true
+	
 	powerups.append(new_powerup)
+	powerup_gained.emit()
+
+
+func has_powerup(pwup: String):
+	var result = false
+	
+	for p in powerups:
+		if p[0] == pwup:
+			result = true
+	
+	return result

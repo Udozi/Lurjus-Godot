@@ -5,8 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://b88rjdau0wkgs" path="res://scenes/player_character.tscn" id="3_aj3wx"]
 [ext_resource type="Texture2D" uid="uid://cdud73ggcbln6" path="res://resources/art/buttons/pausemenu_button.png" id="4_a7j1s"]
 [ext_resource type="Texture2D" uid="uid://4sh7va7lc5pe" path="res://resources/art/bg/mainmenu.png" id="4_aj3wx"]
+[ext_resource type="LabelSettings" uid="uid://r5ppwrdxhgtl" path="res://resources/fonts/levelclearscreen-desc.tres" id="4_n5j3u"]
+[ext_resource type="Texture2D" uid="uid://bi2u5q0timv23" path="res://resources/art/gameui/lurjus-normal.png" id="5_63jov"]
+[ext_resource type="Texture2D" uid="uid://cx4wy6k1pyoqo" path="res://resources/art/gameui/lurjus-highlight.png" id="5_lnhk4"]
+[ext_resource type="Script" uid="uid://b8deda60btq8a" path="res://scripts/gui components/menu/title.gd" id="6_lcqaj"]
 
 [node name="Menu" type="Node2D" unique_id=364543051]
+process_mode = 3
 script = ExtResource("1_a7j1s")
 events = ExtResource("2_aj3wx")
 
@@ -16,20 +21,27 @@ layer = 0
 [node name="PlayerCharacter" parent="MenuUI" unique_id=2024827038 instance=ExtResource("3_aj3wx")]
 
 [node name="Label" type="Label" parent="MenuUI" unique_id=1904457852]
-offset_left = 1600.0
-offset_top = 30.0
-offset_right = 1794.0
-offset_bottom = 131.0
+offset_left = 1571.0
+offset_top = 18.0
+offset_right = 1812.0
+offset_bottom = 174.0
 text = "Quick start:
 F2 - Quick game
 F3 - Tutorial
 F4 - Adventure"
+label_settings = ExtResource("4_n5j3u")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1510758392]
 texture = ExtResource("4_aj3wx")
 centered = false
 
+[node name="Title" type="TextureButton" parent="BG" unique_id=1073556128]
+texture_normal = ExtResource("5_63jov")
+texture_hover = ExtResource("5_lnhk4")
+script = ExtResource("6_lcqaj")
+
 [node name="SettingsMenuButton" type="Button" parent="." unique_id=2030147833]
+z_index = 500
 offset_left = 1825.0
 offset_top = 11.0
 offset_right = 1905.0
@@ -37,4 +49,6 @@ offset_bottom = 91.0
 icon = ExtResource("4_a7j1s")
 icon_alignment = 1
 
+[connection signal="mouse_entered" from="BG/Title" to="." method="_on_title_mouse_entered"]
+[connection signal="mouse_exited" from="BG/Title" to="." method="_on_title_mouse_exited"]
 [connection signal="pressed" from="SettingsMenuButton" to="." method="_on_settings_menu_button_pressed"]

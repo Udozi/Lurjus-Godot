@@ -9,10 +9,13 @@ var menu_level: int
 var draw_pile: DrawPile
 var discard_pile: DiscardPile = DiscardPile.new()
 var room: Room
+var title: TextureButton
 
 
 func _ready():
 	
+	GameState.ingame = false
+	GUI.layer = 1
 	Navigation.menu_name = "main"
 	current_menu = Navigation.menus[Navigation.menu_name]
 	draw_pile = events.open_menu(current_menu)
@@ -23,16 +26,19 @@ func _ready():
 	
 	$BG.texture = load("res://resources/art/bg/mainmenu.png")
 	var board: CanvasLayer= $MenuUI
+	title = $BG/Title
 	room = room_tscn.instantiate()
 	room.draw_pile = draw_pile
 	room.discard_pile = discard_pile
 	room.change_menu.connect(change_menu)
 	GUI.confirm_menu.confirm.connect(_on_confirm)
 	GUI.confirm_menu.cancel.connect(_on_cancel)
+	Player.say_lurjus.connect(normalize_title)
 	
 	board.add_child(room)
 	board.add_child(draw_pile)
 	
+	change_menu()
 	draw_menu()
 
 
@@ -87,7 +93,11 @@ func _on_cancel():
 
 
 func _on_confirm():
-	jump_to_game(Navigation.menu_name)
+	if Navigation.menu_name == "main":
+		get_tree().quit()
+	
+	else:
+		jump_to_game(Navigation.menu_name)
 
 
 func jump_to_game(menu: String = ""):
@@ -107,7 +117,10 @@ func jump_to_game(menu: String = ""):
 		"continue":
 			GameState.game_mode = GameState.game_modes.ADVENTURE
 			GameState.drinking_rules = false
-			get_tree().change_scene_to_file("res://scenes/level.tscn")
+			if AdventureState.current_scene_name == AdventureState.scene_names.LEVEL:
+				get_tree().change_scene_to_file("res://scenes/level.tscn")
+			if AdventureState.current_scene_name == AdventureState.scene_names.INTERMISSION:
+				get_tree().change_scene_to_file("res://scenes/intermission.tscn")
 		
 		"normal mode":
 			GameState.game_mode = GameState.game_modes.QUICKGAME
@@ -159,11 +172,11 @@ func handle_inputs():
 		if card and card.is_enabled(): card.play()
 		
 	elif Input.is_action_just_pressed("flee") and GameState.draw_pile_size > 0:
-		room._on_try_escape()
+		room.flee(0, "cancel")
 		
 	elif Input.is_action_just_pressed("toggle_weapon") and is_instance_valid(Player.weapon) and len(Player.weapon.cards) > 0:
 		Player.uses_weapon = !Player.uses_weapon
-		
+
 
 func _on_settings_menu_button_pressed() -> void:
 	GUI.toggle_settings_menu()
@@ -172,3 +185,20 @@ func _on_settings_menu_button_pressed() -> void:
 func _input(_event: InputEvent) -> void:
 	if Input.is_anything_pressed():
 		handle_inputs()
+
+
+func normalize_title(command = ""):
+	if command == "menu":
+		title.texture_normal = load("res://resources/art/gameui/lurjus-normal.png")
+
+
+func _on_title_mouse_entered() -> void:
+	if Settings.sound:
+		title.texture_normal = load("res://resources/art/gameui/lurjus-highlight.png")
+		Player.play_sound("lurjus")
+	else:
+		title.texture_hover = load("res://resources/art/gameui/lurjus-normal.png")
+
+
+func _on_title_mouse_exited() -> void:
+	title.texture_hover = load("res://resources/art/gameui/lurjus-highlight.png")

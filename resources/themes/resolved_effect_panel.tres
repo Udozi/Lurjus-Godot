@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dtfh1bh5fvkwp"]
+
+[ext_resource type="StyleBox" uid="uid://cwxr5x7q2oqf8" path="res://resources/themes/resolved_effect.tres" id="1_87aeb"]
+
+[resource]
+Panel/styles/panel = ExtResource("1_87aeb")

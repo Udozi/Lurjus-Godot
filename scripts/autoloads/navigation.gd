@@ -1,7 +1,7 @@
 extends Node
 
 var menus = {
-	"main": ["tutorial","quickgame","adventure","extras"],
+	"main": ["tutorial","quickgame","adventure","extras","exit"],
 	"quickgame": ["normal mode","drinking game"],
 	"adventure": ["new adventure","continue"],
 	"extras": ["credits","achievements","artbook"],

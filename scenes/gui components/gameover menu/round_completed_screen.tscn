@@ -1,21 +1,43 @@
-[gd_scene format=3 uid="uid://072kjo6gnlba"]
+[gd_scene format=3 uid="uid://wr6hrprtools"]
 
-[ext_resource type="Texture2D" uid="uid://dkgaddwjx1dq1" path="res://resources/art/popups/roundcomplete.png" id="1_qxepv"]
-[ext_resource type="Texture2D" uid="uid://n3c3mrpon7r6" path="res://resources/art/popups/roundcomplete2.png" id="2_w1he1"]
-[ext_resource type="Texture2D" uid="uid://dyfop5pb28be0" path="res://resources/art/popups/roundcomplete3.png" id="3_3hwt1"]
-[ext_resource type="Texture2D" uid="uid://cyuvx4so7c1k5" path="res://resources/art/popups/roundcomplete4.png" id="4_fdtyp"]
-[ext_resource type="Script" uid="uid://b80mhod055ad8" path="res://scripts/gui components/round_completed_screen.gd" id="5_w1he1"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_47v35"]
+load_path = "res://.godot/imported/roundcomplete.png-092a703f91a5bbd4e7041359922cdeb6.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f8wlo"]
+load_path = "res://.godot/imported/roundcomplete2.png-80bbd41e1e4f85589ed5a035f7d7ce40.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jlbrd"]
+load_path = "res://.godot/imported/roundcomplete3.png-a95050b8af89b84e7864065d386edb32.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7j0sj"]
+load_path = "res://.godot/imported/roundcomplete4.png-55b604ce1ab03a45fc4123f5391ae9ac.ctex"
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_x2s0e"]
 frames = 4
-frame_0/texture = ExtResource("1_qxepv")
+frame_0/texture = SubResource("CompressedTexture2D_47v35")
 frame_0/duration = 0.1
-frame_1/texture = ExtResource("2_w1he1")
+frame_1/texture = SubResource("CompressedTexture2D_f8wlo")
 frame_1/duration = 0.1
-frame_2/texture = ExtResource("3_3hwt1")
+frame_2/texture = SubResource("CompressedTexture2D_jlbrd")
 frame_2/duration = 0.1
-frame_3/texture = ExtResource("4_fdtyp")
+frame_3/texture = SubResource("CompressedTexture2D_7j0sj")
 frame_3/duration = 0.1
+
+[sub_resource type="GDScript" id="GDScript_fl751"]
+script/source = "class_name PopupScreen
+extends TextureRect
+
+var events: Events
+
+func _ready() -> void:
+	events = preload(\"uid://70ms57quwy61\")
+
+
+func _input(_event: InputEvent) -> void:
+	if visible and Input.is_action_just_pressed(\"flee\"):
+		visible = false
+		AdventureState.prepare_next_level()
+"
 
 [node name="RoundCompleteScreen" type="TextureRect" unique_id=1689170267]
 anchors_preset = 15
@@ -27,4 +49,4 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AnimatedTexture_x2s0e")
 expand_mode = 1
-script = ExtResource("5_w1he1")
+script = SubResource("GDScript_fl751")

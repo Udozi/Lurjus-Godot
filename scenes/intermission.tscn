@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://xvi1wdixdsd0"]
+
+[ext_resource type="Script" uid="uid://bt0fe644xoyfi" path="res://scripts/gui components/intermission.gd" id="1_122nl"]
+[ext_resource type="StyleBox" uid="uid://dbws5pdowg2gh" path="res://resources/themes/resolved_effect_highlight_high.tres" id="2_122nl"]
+[ext_resource type="StyleBox" uid="uid://dwt8o1tohsxns" path="res://resources/themes/resolved_effect_highlight_low.tres" id="3_cxl7y"]
+[ext_resource type="LabelSettings" uid="uid://e6auvfbqw7kk" path="res://resources/fonts/intermain.tres" id="5_cxl7y"]
+[ext_resource type="PackedScene" uid="uid://cjw70pdwm7vo0" path="res://scenes/gui components/health_meter.tscn" id="5_epufh"]
+[ext_resource type="Theme" uid="uid://b0btqntjftj45" path="res://resources/themes/button_text.tres" id="7_32d2h"]
+[ext_resource type="LabelSettings" uid="uid://r5ppwrdxhgtl" path="res://resources/fonts/levelclearscreen-desc.tres" id="7_fcoqt"]
+[ext_resource type="PackedScene" uid="uid://nfdstkpxlbtb" path="res://scenes/static_card.tscn" id="9_g4a1f"]
+[ext_resource type="PackedScene" uid="uid://63e27x54njk" path="res://scenes/intermission_button.tscn" id="10_fcoqt"]
+[ext_resource type="PackedScene" uid="uid://b88rjdau0wkgs" path="res://scenes/player_character.tscn" id="10_fnnvl"]
+[ext_resource type="Texture2D" uid="uid://jne7u7aqi3t8" path="res://resources/art/bg/adventure_foreground.png" id="11_bh8bw"]
+[ext_resource type="Texture2D" uid="uid://yab4t17k4bvm" path="res://resources/art/bg/Intermission.png" id="11_xl457"]
+[ext_resource type="Texture2D" uid="uid://cdud73ggcbln6" path="res://resources/art/buttons/pausemenu_button.png" id="12_fv61q"]
+[ext_resource type="PackedScene" uid="uid://bcem266cgkirj" path="res://scenes/dialogue_handler.tscn" id="13_smsli"]
+
+[node name="Intermission" type="Node2D" unique_id=1580520433]
+script = ExtResource("1_122nl")
+stylebox_highlight_high = ExtResource("2_122nl")
+stylebox_highlight_low = ExtResource("3_cxl7y")
+
+[node name="ScreenUI" type="CanvasLayer" parent="." unique_id=446283205]
+layer = 0
+
+[node name="HealthMeter" parent="ScreenUI" unique_id=1588292850 instance=ExtResource("5_epufh")]
+position = Vector2(123.99999, 117.99999)
+
+[node name="MainLabel" type="Label" parent="ScreenUI" unique_id=632743027]
+custom_minimum_size = Vector2(290, 100)
+custom_maximum_size = Vector2(1200, 400)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 134.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderSmall"
+text = "Level completed!"
+label_settings = ExtResource("5_cxl7y")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="InstructionsLabel" type="Label" parent="ScreenUI" unique_id=1285849505]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 150.0
+offset_right = 400.0
+offset_bottom = 250.0
+grow_horizontal = 2
+theme = ExtResource("7_32d2h")
+label_settings = ExtResource("7_fcoqt")
+horizontal_alignment = 1
+
+[node name="LastPlayedLabel" type="Label" parent="ScreenUI" unique_id=727423900]
+offset_left = 724.0
+offset_top = 980.0
+offset_right = 1227.0
+offset_bottom = 1027.0
+theme = ExtResource("7_32d2h")
+text = "Last played card"
+label_settings = ExtResource("7_fcoqt")
+horizontal_alignment = 1
+
+[node name="PlayerCharacter" parent="ScreenUI" unique_id=2024827038 instance=ExtResource("10_fnnvl")]
+visible = false
+z_index = -50
+position = Vector2(712, 60)
+
+[node name="Foreground" type="Sprite2D" parent="ScreenUI" unique_id=862282592]
+visible = false
+z_index = 200
+texture = ExtResource("11_bh8bw")
+centered = false
+
+[node name="SettingsMenuButton" type="Button" parent="ScreenUI" unique_id=1899070237]
+z_index = 500
+offset_left = 1825.0
+offset_top = 11.0
+offset_right = 1905.0
+offset_bottom = 91.0
+icon = ExtResource("12_fv61q")
+icon_alignment = 1
+
+[node name="LeftButton" parent="ScreenUI" unique_id=780401141 instance=ExtResource("10_fcoqt")]
+offset_left = 200.0
+offset_top = 300.0
+offset_right = 738.0
+offset_bottom = 956.0
+
+[node name="RightButton" parent="ScreenUI" unique_id=517530097 instance=ExtResource("10_fcoqt")]
+offset_left = 1200.0
+offset_top = 300.0
+offset_right = 1738.0
+offset_bottom = 956.0
+
+[node name="LastPlayedCard" parent="ScreenUI" unique_id=990133832 instance=ExtResource("9_g4a1f")]
+position = Vector2(973.99994, 811.00006)
+
+[node name="RevealedCard" parent="ScreenUI" unique_id=182921944 instance=ExtResource("9_g4a1f")]
+position = Vector2(973.99994, 449)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=232223656]
+texture = ExtResource("11_xl457")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="DialogueHandler" parent="." unique_id=1033759200 instance=ExtResource("13_smsli")]
+
+[connection signal="pressed" from="ScreenUI/SettingsMenuButton" to="." method="_on_settings_menu_button_pressed"]
+[connection signal="pressed" from="ScreenUI/LeftButton" to="." method="_on_left_button_pressed"]
+[connection signal="pressed" from="ScreenUI/RightButton" to="." method="_on_right_button_pressed"]

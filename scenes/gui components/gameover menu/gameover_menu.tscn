@@ -3,67 +3,88 @@
 [ext_resource type="Script" uid="uid://y6vxp3kk0u7g" path="res://scripts/gui components/gameover menu/gameover_menu.gd" id="1_2l40u"]
 [ext_resource type="Resource" uid="uid://70ms57quwy61" path="res://resources/events.tres" id="2_32h3o"]
 [ext_resource type="Texture2D" uid="uid://dthhy21k8tjan" path="res://resources/art/buttons/uusipeli_nappi.png" id="3_2gqy4"]
+[ext_resource type="Theme" uid="uid://ffdbbie4dkpb" path="res://resources/themes/menu_button_theme.tres" id="3_j5heu"]
 [ext_resource type="Theme" uid="uid://b0btqntjftj45" path="res://resources/themes/button_text.tres" id="3_jtydn"]
+[ext_resource type="LabelSettings" uid="uid://b6yh8qpouch0k" path="res://resources/fonts/description.tres" id="4_n07k4"]
 [ext_resource type="Texture2D" uid="uid://d21p2v2xia45h" path="res://resources/art/powerups/johtaja46.png" id="5_8fcuc"]
 [ext_resource type="Texture2D" uid="uid://dr4jqkcggoyd2" path="res://resources/art/buttons/päävalikkoon_nappi.png" id="5_jtydn"]
 [ext_resource type="Texture2D" uid="uid://cqcjhpic55ioc" path="res://resources/art/buttons/seikkailu_nappi46.png" id="6_8fcuc"]
 [ext_resource type="Texture2D" uid="uid://c05patalilxck" path="res://resources/art/buttons/pakene_nappi46.png" id="7_qfccg"]
 
-[sub_resource type="Theme" id="Theme_jtydn"]
+[sub_resource type="SystemFont" id="SystemFont_wffa5"]
+font_names = PackedStringArray("Algerian")
 
-[sub_resource type="LabelSettings" id="LabelSettings_nmvij"]
-font_size = 48
+[sub_resource type="FontVariation" id="FontVariation_qfrf0"]
+base_font = SubResource("SystemFont_wffa5")
 
-[node name="Gameover Menu" type="Control" unique_id=1541551438 node_paths=PackedStringArray("label")]
+[sub_resource type="LabelSettings" id="LabelSettings_b4vvx"]
+font = SubResource("FontVariation_qfrf0")
+font_size = 64
+font_color = Color(1, 0.78431374, 0.27450982, 1)
+outline_size = 10
+outline_color = Color(0.43088478, 0.29023853, 0.055761278, 1)
+stacked_outline_count = 1
+stacked_shadow_count = 1
+stacked_outline_0/size = 6
+stacked_outline_0/color = Color(0.17, 0.116563335, 0.030600002, 1)
+stacked_shadow_0/offset = Vector2(3, 3)
+stacked_shadow_0/color = Color(0.1, 0.051999997, 0.027999997, 1)
+stacked_shadow_0/outline_size = 4
+
+[node name="Gameover Menu" type="Control" unique_id=1541551438 node_paths=PackedStringArray("label", "sip_counter")]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_2l40u")
-label = NodePath("Panel/HBoxContainer/VBoxContainer/RoundResult")
-events = ExtResource("2_32h3o")
-
-[node name="Panel" type="Panel" parent="." unique_id=895113321]
-z_index = 1000
-z_as_relative = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -108.5
-offset_top = -133.0
-offset_right = 184.0
-offset_bottom = 227.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_jtydn")
-theme_type_variation = &"UI-menu"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1206518155]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 44.0
-offset_bottom = 102.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_2l40u")
+label = NodePath("Panel/HBoxContainer/VBoxContainer/PanelContainer/RoundResult")
+sip_counter = NodePath("Panel/HBoxContainer/VBoxContainer/PanelContainer/SipCounter")
+events = ExtResource("2_32h3o")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1293108212]
+z_index = 1000
+z_as_relative = false
+custom_minimum_size = Vector2(300, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -190.0
+offset_right = 150.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_j5heu")
+theme_type_variation = &"UI-menu"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1206518155]
+layout_mode = 2
+alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/HBoxContainer" unique_id=240491179]
 z_index = 999
 layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="RoundResult" type="Label" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1797565244]
+[node name="PanelContainer" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1150872968]
+layout_mode = 2
+
+[node name="RoundResult" type="Label" parent="Panel/HBoxContainer/VBoxContainer/PanelContainer" unique_id=1797565244]
 z_index = 999
 layout_mode = 2
 text = "You win!"
-label_settings = SubResource("LabelSettings_nmvij")
+label_settings = SubResource("LabelSettings_b4vvx")
+horizontal_alignment = 1
+
+[node name="SipCounter" type="Label" parent="Panel/HBoxContainer/VBoxContainer/PanelContainer" unique_id=573578823]
+layout_mode = 2
+label_settings = ExtResource("4_n07k4")
 horizontal_alignment = 1
 
 [node name="NewGameButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer" unique_id=388424647]
@@ -81,7 +102,7 @@ icon = ExtResource("5_8fcuc")
 [node name="NewAdventureButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1468034226]
 layout_mode = 2
 theme = ExtResource("3_jtydn")
-text = "New Adventure (F4)"
+text = "New adventure (F4)"
 icon = ExtResource("6_8fcuc")
 
 [node name="MenuButton" type="Button" parent="Panel/HBoxContainer/VBoxContainer" unique_id=1979624399]

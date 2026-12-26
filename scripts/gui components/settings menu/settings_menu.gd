@@ -3,7 +3,7 @@ extends Control
 
 @export var events: Events
 
-@onready var resolutions_option_button: OptionButton = $Panel/HBoxContainer/VBoxContainer/OptionButton
+@onready var resolutions_option_button: OptionButton = $Panel/VBoxContainer/OptionButton
 	
 func _ready() -> void:
 	events.connect("hide_menus",hide_menu)
@@ -31,11 +31,11 @@ func _on_option_button_item_selected(index):
 func _on_full_screen_toggled(toggled_on: bool) -> void:
 	if toggled_on: 
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		$Panel/HBoxContainer/VBoxContainer/OptionButton.disabled = true
+		$Panel/VBoxContainer/OptionButton.disabled = true
 		
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		$Panel/HBoxContainer/VBoxContainer/OptionButton.disabled = false
+		$Panel/VBoxContainer/OptionButton.disabled = false
 		
 
 func show_menu():
@@ -63,4 +63,12 @@ func _on_menu_button_pressed() -> void:
 	GameState.game_mode = GameState.game_modes.QUICKGAME
 	get_tree().change_scene_to_file("res://scenes/gui components/menu/menu.tscn")
 	visible = false
-	
+
+
+func _on_sound_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		$Panel/VBoxContainer/Sound.text = "Sounds ON"
+		Settings.sound = true
+	else:
+		$Panel/VBoxContainer/Sound.text = "Sounds OFF"
+		Settings.sound = false

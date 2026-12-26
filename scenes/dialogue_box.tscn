@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://c41cdrs4fff1o"]
+
+[ext_resource type="Texture2D" uid="uid://e7ndxq1qeoj0" path="res://resources/art/powerups/mending.png" id="1_fu8b5"]
+[ext_resource type="Texture2D" uid="uid://b70at5c1y2yl1" path="res://resources/art/powerups/burning.png" id="2_tm68y"]
+[ext_resource type="Texture2D" uid="uid://oe8ccwpeoow3" path="res://resources/art/gameui/test.png" id="3_tm68y"]
+[ext_resource type="StyleBox" uid="uid://bykaytl20mmfp" path="res://resources/themes/infobuttonhover.tres" id="4_p0wdv"]
+[ext_resource type="StyleBox" uid="uid://omjr0w3pyj1r" path="res://resources/themes/infobutton.tres" id="5_c26ww"]
+[ext_resource type="Texture2D" uid="uid://bdpudii6fh48u" path="res://resources/art/gameui/custom/info.png" id="5_pehjr"]
+[ext_resource type="Script" uid="uid://bnw7camipaxx4" path="res://scripts/infobutton.gd" id="7_c26ww"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sy11y"]
+
+[sub_resource type="Theme" id="Theme_kg30u"]
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_sy11y")
+
+[sub_resource type="Theme" id="Theme_arp2o"]
+Button/styles/hover = ExtResource("4_p0wdv")
+Button/styles/normal = ExtResource("5_c26ww")
+Button/styles/pressed = ExtResource("4_p0wdv")
+
+[node name="DialogueBox" type="PanelContainer" unique_id=723517798]
+custom_minimum_size = Vector2(600, 50)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.9
+anchor_right = 0.5
+anchor_bottom = 0.9
+offset_left = -255.0
+offset_top = -82.0
+offset_right = 649.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 6
+theme = SubResource("Theme_kg30u")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=745145931]
+layout_mode = 2
+size_flags_vertical = 4
+columns = 2
+
+[node name="Image1" type="TextureRect" parent="GridContainer" unique_id=1405861269]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_fu8b5")
+stretch_mode = 3
+
+[node name="Dialogue1" type="Label" parent="GridContainer" unique_id=1781794240]
+custom_minimum_size = Vector2(290, 0)
+custom_maximum_size = Vector2(1160, 400)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Manöö"
+autowrap_mode = 2
+
+[node name="Image2" type="TextureRect" parent="GridContainer" unique_id=1046581641]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_tm68y")
+stretch_mode = 3
+
+[node name="Dialogue2" type="Label" parent="GridContainer" unique_id=1613682133]
+custom_minimum_size = Vector2(290, 0)
+custom_maximum_size = Vector2(1160, 400)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Manöö"
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=655927179]
+layout_mode = 2
+
+[node name="Comic" type="TextureRect" parent="HBoxContainer" unique_id=96254565]
+layout_mode = 2
+texture = ExtResource("3_tm68y")
+stretch_mode = 2
+
+[node name="Lightswitch" type="Button" parent="HBoxContainer" unique_id=469737274]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_arp2o")
+icon = ExtResource("5_pehjr")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("7_c26ww")
+
+[connection signal="mouse_entered" from="HBoxContainer/Lightswitch" to="HBoxContainer/Lightswitch" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/Lightswitch" to="HBoxContainer/Lightswitch" method="_on_mouse_exited"]

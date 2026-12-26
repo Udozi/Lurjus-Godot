@@ -1,0 +1,12 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://e6auvfbqw7kk"]
+
+[sub_resource type="SystemFont" id="SystemFont_8o7n3"]
+font_names = PackedStringArray("Algerian")
+
+[sub_resource type="FontVariation" id="FontVariation_qfrf0"]
+base_font = SubResource("SystemFont_8o7n3")
+
+[resource]
+font = SubResource("FontVariation_qfrf0")
+font_size = 120
+font_color = Color(0.57765347, 0.89446074, 0.77735686, 1)

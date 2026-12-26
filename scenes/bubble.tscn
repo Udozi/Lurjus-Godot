@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cg2nmfgudvb4e"]
+
+[ext_resource type="Script" uid="uid://bawnxhmdckt7s" path="res://scripts/bubble.gd" id="1_2vdav"]
+[ext_resource type="Texture2D" uid="uid://d1mx6xfofjtp3" path="res://resources/art/gameui/thought.png" id="1_pm753"]
+[ext_resource type="FontVariation" uid="uid://2yb7k07ukqk4" path="res://resources/fonts/bignumber_fontvar.tres" id="2_b4vvx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a6s18"]
+
+[sub_resource type="SystemFont" id="SystemFont_may1x"]
+font_names = PackedStringArray("Rockwell")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jd6gf"]
+
+[sub_resource type="Theme" id="Theme_5f1n1"]
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_a6s18")
+RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/fonts/normal_font = SubResource("SystemFont_may1x")
+RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_jd6gf")
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_71icx"]
+
+[node name="Bubble" type="PanelContainer" unique_id=1211465254 node_paths=PackedStringArray("thought", "textmargin")]
+visible = false
+z_index = 300
+custom_minimum_size = Vector2(120, 160)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = -980.0
+offset_right = 740.0
+offset_bottom = -738.0
+grow_vertical = 0
+theme = SubResource("Theme_5f1n1")
+script = ExtResource("1_2vdav")
+thought = NodePath("NinePatchRect/MarginContainer/Thought")
+textmargin = NodePath("NinePatchRect/MarginContainer")
+numberfont = ExtResource("2_b4vvx")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1252235651]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+texture = ExtResource("1_pm753")
+patch_margin_left = 178
+patch_margin_top = 64
+patch_margin_right = 64
+patch_margin_bottom = 178
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" unique_id=1297962954]
+custom_maximum_size = Vector2(600, 300)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 33.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 36
+
+[node name="Thought" type="RichTextLabel" parent="NinePatchRect/MarginContainer" unique_id=464223061]
+custom_minimum_size = Vector2(200, 100)
+custom_maximum_size = Vector2(-1, 200)
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 0
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+custom_effects = [SubResource("RichTextEffect_71icx")]

@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://r5ppwrdxhgtl"]
+
+[sub_resource type="SystemFont" id="SystemFont_pc462"]
+font_names = PackedStringArray("Rockwell")
+
+[resource]
+line_spacing = 0.0
+font = SubResource("SystemFont_pc462")
+font_size = 32
+stacked_outline_count = 1

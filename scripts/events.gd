@@ -103,7 +103,7 @@ func start_level(playing_deck, shuffle = true):
 	
 	draw_pile = draw_pile_tscn.instantiate()
 	
-	for card in playing_deck.cards:		
+	for card in playing_deck.cards:
 		if card: 
 			draw_pile.cards.append(card)
 	

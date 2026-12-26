@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://m7m108i46av0"]
+
+[ext_resource type="FontVariation" uid="uid://2yb7k07ukqk4" path="res://resources/fonts/bignumber_fontvar.tres" id="1_8toot"]
+
+[resource]
+font = ExtResource("1_8toot")
+font_size = 136

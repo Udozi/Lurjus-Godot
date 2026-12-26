@@ -4,18 +4,18 @@ extends Control
 @export var sound: AudioStream
 
 @onready var card: Card = get_parent()
-@onready var card_state_machine = $CardStateMachine
 
+var card_state_machine : CardStateMachine
 var tween: Tween
 var card_folder : String = "res://resources/art/cards/"
 var pressed_state: CardState 
 
 func _ready() -> void:
 	
-	card_state_machine.init(self)
-	update_graphics()
+	card_state_machine = $CardStateMachine
 	pressed_state = $CardStateMachine/PressedState
-		
+	card_state_machine.init(self)
+	
 func update_graphics():
 	
 	if card:

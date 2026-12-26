@@ -1,0 +1,19 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://1mlkvc58g42n"]
+
+[sub_resource type="SystemFont" id="SystemFont_wffa5"]
+font_names = PackedStringArray("Algerian")
+
+[sub_resource type="FontVariation" id="FontVariation_qfrf0"]
+base_font = SubResource("SystemFont_wffa5")
+
+[resource]
+font = SubResource("FontVariation_qfrf0")
+font_size = 60
+font_color = Color(1, 0.78431374, 0.27450982, 1)
+stacked_outline_count = 1
+stacked_shadow_count = 1
+stacked_outline_0/size = 6
+stacked_outline_0/color = Color(0.17, 0.116563335, 0.030600002, 1)
+stacked_shadow_0/offset = Vector2(3, 3)
+stacked_shadow_0/color = Color(0.1, 0.051999997, 0.027999997, 1)
+stacked_shadow_0/outline_size = 4

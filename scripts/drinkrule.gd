@@ -3,7 +3,6 @@ extends Panel
 
 var force_popup: bool = false # Minimum time a popup must show
 var popup_timer: Timer = Timer.new()
-var total_drink_count: int = 0
 var show_start_info: bool = true
 
 
@@ -17,7 +16,8 @@ func _ready() -> void:
 
 
 func _on_increase_drink_counter(sips : int, game_lost : bool = false):
-	visible = true	
+	print("signal received")
+	visible = true
 	force_popup = true
 	popup_timer.start(Settings.popup_duration)
 	
@@ -25,8 +25,8 @@ func _on_increase_drink_counter(sips : int, game_lost : bool = false):
 	$Total.visible = true
 	
 	if !game_lost:
-		total_drink_count += sips
-		Player.drunkeness += float(sips) / 10
+		GameState.total_drink_count += sips
+		Player.drunkeness += float(GameState.total_drink_count) / 10
 		
 		$Rule.text = "Drink " + str(sips)
 		$Drink.texture = load("res://resources/art/bg/lager.png")
@@ -35,7 +35,7 @@ func _on_increase_drink_counter(sips : int, game_lost : bool = false):
 		$Rule.text = "Take a shot!"
 		$Drink.texture = load("res://resources/art/bg/shot.png")
 		
-	$Total.text = "Total sips this game: " + str(total_drink_count)
+	$Total.text = "Total sips this game: " + str(GameState.total_drink_count)
 	
 	shake_icon($Drink)
 	
